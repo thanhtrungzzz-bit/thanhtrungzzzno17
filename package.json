@@ -1,0 +1,13 @@
+{
+  "name": "void-ops-4d-shooter",
+  "version": "1.0.0",
+  "private": true,
+  "description": "VOID OPS 4D browser shooter game",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
