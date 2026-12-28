@@ -1,0 +1,1 @@
+Render root must contain server.js, package.json and public/index.html. Build: npm install ; Start: npm start. In Render Settings, Root Directory must be blank or repository root (not public or a nested folder).
