@@ -1,0 +1,1 @@
+VOID OPS 4D FPS LANDSCAPE. Replace index.html, server.js, package.json in GitHub root. Render Root Directory blank, Build npm install, Start npm start. Mobile: rotate phone landscape; drag on right side to look around, left joystick move, fire button shoot.
