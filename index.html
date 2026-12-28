@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#08131c">
+<title>NEON ZOMBIE OPS</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="hud">
+  <div class="top-left"><div class="brand">NEON <b>ZOMBIE OPS</b><small>LAST STAND</small></div><div class="health"><span>SỨC KHỎE</span><div><i id="healthbar"></i></div><span class="armor-label">GIÁP</span><div class="armor-track"><i id="armorbar"></i></div></div></div>
+  <div class="top-right"><div class="stat">ĐỢT <b id="waveNum">01</b></div><div class="stat">ĐIỂM <b id="score">0000</b></div><div class="stat">ZOMBIE <b id="zombies">18</b></div><div class="stat">ĐẠN <b id="ammo">30 / ∞</b></div><div class="stat weapon-stat">SÚNG <b id="weaponLevel">LV.1</b></div><div class="stat drone-stat">DRONE <b>HỖ TRỢ</b></div></div>
+  <div id="wave">ĐỢT 1 — ĐANG TIẾN ĐẾN</div>
+  <div id="minimap"><canvas id="map" width="140" height="140"></canvas></div>
+</div>
+<div id="hitmarker">✛</div>
+<div id="bossHud"><div class="bossTitle">☠ BOSS ĐỘT BIẾN <span id="bossHpText">0 / 0</span></div><div class="bossTrack"><i id="bossHealth"></i></div></div>
+<div id="supplyToast" aria-live="polite"></div>
+<div id="economyHud">TÍN DỤNG <b id="credits">000</b> <button id="shopToggle">TIẾP TẾ</button></div>
+<div id="shopPanel"><div class="shopHead"><b>FIELD SUPPLY</b><button id="shopClose">✕</button></div><p>ĐỔI TÍN DỤNG LẤY TRANG BỊ</p><div class="shopGrid"><button data-buy="med">CỨU THƯƠNG <strong>120 CR</strong></button><button data-buy="armor">GIÁP +35 <strong>100 CR</strong></button><button data-buy="ammo">ĐẠN ĐẦY <strong>60 CR</strong></button><button data-buy="damage">NÂNG SÁT THƯƠNG <strong>250 CR</strong></button></div><small>Mỗi hạ gục +25 CR · Qua đợt +100 CR</small></div>
+<div id="streakHud" aria-live="polite"><b id="streakCount">x2</b><span>ELIMINATION STREAK</span><strong id="streakBonus">+50 BONUS</strong></div>
+<div id="controls">
+  <div id="stick"><div id="knob"></div></div>
+  <div class="buttons"><button id="reload">NẠP</button><button id="jump">NHẢY</button><button id="switchWeapon">ĐỔI SÚNG</button><button id="dodge">LĂN NÉ</button><button id="emp">EMP</button><button id="fire">BẮN</button></div>
+</div>
+<div id="hint">JOYSTICK TRÁI: DI CHUYỂN · KÉO NỬA PHẢI: XOAY CAMERA · GIỮ BẮN: BẮN LIÊN TỤC</div>
+<div id="overlay">
+  <div class="login-shell">
+    <div class="login-top"><span class="sigil">N</span><span>TACTICAL RESPONSE UNIT</span><span class="season">SEASON 01</span></div>
+    <div class="login-copy">
+      <div class="eyebrow">THE CITY HAS FALLEN</div>
+      <h1>DEAD<br><em>ZONE</em></h1>
+      <p>Không có cứu viện. Không có đường lui.<br>Chỉ còn m sống sót.</p>
+      <div class="login-rule"></div>
+      <div class="login-meta"><span>MISSION <b>01 / LAST STAND</b></span><span>THREAT <b class="threat">CRITICAL</b></span></div>
+      <button id="start"><span>▶</span> DEPLOY NOW</button>
+      <small>WASD / JOYSTICK · E: LĂN NÉ · F: EMP · SURVIVE THE HORDE</small>
+    </div>
+    <div class="login-bottom"><span>NEON ZOMBIE OPS</span><span>CLASSIFIED // 2026</span></div>
+  </div>
+</div>
+<script>
+window.addEventListener('error', function(e) {
+  var box=document.getElementById('bootError');
+  if(!box){box=document.createElement('div');box.id='bootError';box.style.cssText='position:fixed;z-index:99999;inset:12px;background:#160d0d;color:#fff;padding:18px;font:14px/1.5 monospace;overflow:auto;border:2px solid #ff775b';document.body.appendChild(box);}
+  box.textContent='GAME ERROR: '+(e.message||'Không tải được game')+' | '+(e.filename||'')+':'+(e.lineno||'');
+});
+window.addEventListener('unhandledrejection', function(e) {
+  var box=document.getElementById('bootError');
+  if(!box){box=document.createElement('div');box.id='bootError';box.style.cssText='position:fixed;z-index:99999;inset:12px;background:#160d0d;color:#fff;padding:18px;font:14px/1.5 monospace;overflow:auto;border:2px solid #ff775b';document.body.appendChild(box);}
+  box.textContent='GAME LOAD ERROR: '+String(e.reason&&e.reason.message||e.reason||'Không tải được thư viện 3D');
+});
+</script>
+<script type="module" src="./game.js"></script>
+</body></html>
