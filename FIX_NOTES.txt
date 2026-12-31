@@ -1,2 +1,0 @@
-UPDATE 40 STARTUP FIX
-Root-level index.html/style.css/game.js added for Render root static deployment. Start button loading state improved; runtime error shows retry reload instead of leaving disabled button. Deploy as Render Static Site, Publish Directory: .
