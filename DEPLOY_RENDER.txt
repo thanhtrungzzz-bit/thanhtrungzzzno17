@@ -1,0 +1,15 @@
+NEON ZOMBIE OPS UPDATE 39 — RENDER DEPLOY FIX
+
+This ZIP contains index.html, style.css, and game.js at the project root AND inside public/.
+
+RENDER SETUP (recommended):
+1. Create a new Static Site service.
+2. Root Directory: leave blank.
+3. Build Command: leave blank.
+4. Publish Directory: .
+5. Deploy the repository containing these files.
+6. Open the service's main URL (do not add /public or /index.html to the URL).
+
+If you already have a service, set Publish Directory to . and redeploy after pushing these files.
+
+Game loads Three.js from jsDelivr, with unpkg fallback, so players need internet access and WebGL support.
