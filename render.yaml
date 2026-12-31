@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: neon-zombie-ops
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: .
+    pullRequestPreviewsEnabled: false
